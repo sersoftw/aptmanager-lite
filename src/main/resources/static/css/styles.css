@@ -1,0 +1,62 @@
+:root {
+    --soft-bg: #f5f7fb;
+    --dark-card: #18202f;
+}
+
+body {
+    background: var(--soft-bg);
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #1f2937, #334155);
+    color: white;
+    border-radius: 22px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, .18);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: flex-end;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.card {
+    border: 0;
+    border-radius: 18px;
+}
+
+.badge-status {
+    letter-spacing: .02em;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-actions {
+        justify-content: flex-start;
+    }
+}
