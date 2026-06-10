@@ -4,7 +4,7 @@ Aplicacion web para la gestion de apartamentos turisticos desarrollada con Java,
 
 ## Objetivo del proyecto
 
-Este proyecto esta pensado para portfolio junior DAM. Simula una herramienta interna para una pequena empresa de apartamentos turisticos, permitiendo gestionar apartamentos, reservas, huespedes, limpiezas e incidencias desde un panel web.
+Este proyecto es una herramienta interna para una pequeña empresa de apartamentos turisticos, permitiendo gestionar apartamentos, reservas, huespedes, limpiezas e incidencias desde un panel web.
 
 ## Tecnologias
 
