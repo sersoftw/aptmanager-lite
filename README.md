@@ -143,6 +143,23 @@ src/main/java/com/sergio/aptmanager
 └── service
 ```
 
-## Como explicarlo en una entrevista
+## Pruebas e integración continua
 
-AptManager Lite es una aplicacion web de gestion empresarial para apartamentos turisticos. La parte backend esta construida con Spring Boot y expone una API REST. La aplicacion usa JPA para trabajar con una base de datos relacional y aplica reglas de negocio reales: calculo de precios, validacion de fechas, control de disponibilidad, generacion de limpiezas y exportacion de datos.
+El proyecto incluye cuatro casos de prueba para comprobar
+la reactivación de reservas a PENDIENTE y CONFIRMADA:
+
+- Rechaza la reactivación cuando las fechas están ocupadas,
+  sin modificar ni guardar la reserva.
+- Permite la reactivación cuando las fechas están libres.
+
+Son pruebas unitarias con repositorios simulados. No verifican
+la consulta contra una base de datos real ni la concurrencia.
+
+Para ejecutarlas:
+
+```bash
+mvn test
+```
+
+GitHub Actions compila el proyecto, ejecuta las pruebas y genera
+el JAR con Java 21 mediante `mvn clean verify`.
