@@ -75,18 +75,40 @@ public class ReservationService {
         return reservationRepository.save(reservation);
     }
 
-    @Transactional
+   @Transactional
     public Reservation changeStatus(Long id, ReservationStatus status) {
         Reservation reservation = findById(id);
-        reservation.setStatus(status);
-        updateApartmentStatusByReservationStatus(reservation.getApartment(), status);
-        apartmentRepository.save(reservation.getApartment());
-
-        if (status == ReservationStatus.FINALIZADA) {
-            createCleaningTaskIfNeeded(reservation);
+    
+        if (status == null) {
+            throw new BusinessException("El estado es obligatorio");
         }
+    
+        if (status == ReservationStatus.PENDIENTE
+                || status == ReservationStatus.CONFIRMADA) {
+            validateDates(
+                    reservation.getCheckInDate(),
+                    reservation.getCheckOutDate()
+            );
+    
+            validateNoOverlap(
+                    reservation.getApartment().getId(),
+                    reservation.getCheckInDate(),
+                    reservation.getCheckOutDate(),
+                    id
+            );
+    }
 
-        return reservationRepository.save(reservation);
+    reservation.setStatus(status);
+    updateApartmentStatusByReservationStatus(
+            reservation.getApartment(), status
+    );
+    apartmentRepository.save(reservation.getApartment());
+
+    if (status == ReservationStatus.FINALIZADA) {
+        createCleaningTaskIfNeeded(reservation);
+    }
+
+    return reservationRepository.save(reservation);
     }
 
     public void delete(Long id) {
